@@ -1,0 +1,15 @@
+# CurseForge / BigWigs packager config
+# The in-game folder and .toc are named "RaidNote", so package as RaidNote
+# (the TOC file name must match the AddOns folder name). The CurseForge
+# project is named "Forever Raid Note" on the website.
+package-as: RaidNote
+
+# Libraries are bundled under Libs/, so no external checkouts and no -nolib zip.
+enable-nolib-creation: no
+
+# Keep repo-only files out of the packaged zip.
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - .gitignore
+  - .pkgmeta

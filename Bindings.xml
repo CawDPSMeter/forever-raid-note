@@ -1,0 +1,11 @@
+<Bindings xmlns="http://www.blizzard.com/wow/ui/">
+	<Binding name="RAIDNOTE_TOGGLEDISPLAY" header="RAIDNOTE">
+		RaidNote_ToggleDisplay()
+	</Binding>
+	<Binding name="RAIDNOTE_EDITOR">
+		RaidNote_ToggleEditor()
+	</Binding>
+	<Binding name="RAIDNOTE_SEND">
+		RaidNote_Send()
+	</Binding>
+</Bindings>

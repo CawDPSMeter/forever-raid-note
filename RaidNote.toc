@@ -1,0 +1,38 @@
+## Interface: 16001
+## Title: |cffb48cffForever Raid Note|r
+## Notes: Shared raid text note with live sync, markers, spell icons and {time} countdowns. /rn
+## Notes-deDE: Geteilte Raid-Textnotiz mit Live-Sync, Markern, Zauber-Icons und {time}-Countdowns. /rn
+## Notes-frFR: Note de raid partagee avec sync en direct, marqueurs, icones de sorts et comptes a rebours {time}. /rn
+## Notes-esES: Nota de banda compartida con sincronizacion en vivo, marcas, iconos de hechizo y cuentas atras {time}. /rn
+## Notes-ruRU: Общая текстовая заметка рейда с синхронизацией, метками, иконками заклинаний и таймерами {time}. /rn
+## Author: Gilde
+## Version: 1.0.0
+## X-Category: Raid
+## X-License: MIT
+## SavedVariables: RaidNoteDB
+## SavedVariablesPerCharacter: RaidNoteCharDB
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## AddonCompartmentFunc: RaidNote_Compartment
+
+Libs\LibStub\LibStub.lua
+Libs\LibDeflate\LibDeflate.lua
+
+Locale.lua
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\ruRU.lua
+
+Core.lua
+Skin.lua
+Parser.lua
+Timer.lua
+Display.lua
+Editor.lua
+VisNote.lua
+Config.lua
+Keybinds.lua
+Minimap.lua
+
+# Bindings.xml  -- disabled: this client's XML parser rejects <Binding>; keybinds via /rn, minimap and config instead
