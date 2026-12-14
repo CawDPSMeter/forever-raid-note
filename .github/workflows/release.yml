@@ -1,0 +1,25 @@
+name: Package and release
+
+# Runs when you push a version tag like v1.0.0
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # needed to create the GitHub release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history so the packager can read the changelog
+
+      - name: Package and upload to CurseForge
+        uses: BigWigsMods/packager@v2
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}      # your CurseForge API token (repo secret)
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}  # provided automatically by GitHub

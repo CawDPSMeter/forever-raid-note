@@ -9,6 +9,7 @@
 ## Version: 1.0.0
 ## X-Category: Raid
 ## X-License: MIT
+## X-Curse-Project-ID: 000000
 ## SavedVariables: RaidNoteDB
 ## SavedVariablesPerCharacter: RaidNoteCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
