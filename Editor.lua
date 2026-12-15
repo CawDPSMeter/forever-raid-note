@@ -250,6 +250,53 @@ function Editor:Build()
 		mb:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	end
 
+	-- ---- colour quick-insert bar (next to the markers) ----
+	-- clicking a swatch drops a |cff..|r colour pair at the caret and puts the
+	-- cursor inside it, so you type straight into the colour. Like MRT.
+	local colorBar = CreateFrame("Frame", nil, f)
+	colorBar:SetPoint("LEFT", markerBar, "RIGHT", 18, 0)
+	colorBar:SetSize(8 * 20, 20)
+	local SWATCHES = {
+		"ffffff", "ff5555", "ffaa33", "ffd700",
+		"55ff55", "55ccff", "5599ff", "cc88ff",
+	}
+	for i = 1, #SWATCHES do
+		local hex = SWATCHES[i]
+		local cb = CreateFrame("Button", nil, colorBar)
+		cb:SetSize(16, 16)
+		cb:SetPoint("LEFT", (i - 1) * 20, 0)
+		local bd = cb:CreateTexture(nil, "BACKGROUND")
+		bd:SetAllPoints()
+		if bd.SetColorTexture then bd:SetColorTexture(0, 0, 0, 1) else bd:SetTexture(0, 0, 0, 1) end
+		local sw = cb:CreateTexture(nil, "ARTWORK")
+		sw:SetPoint("TOPLEFT", 1, -1)
+		sw:SetPoint("BOTTOMRIGHT", -1, 1)
+		local r = tonumber(hex:sub(1, 2), 16) / 255
+		local g = tonumber(hex:sub(3, 4), 16) / 255
+		local b = tonumber(hex:sub(5, 6), 16) / 255
+		if sw.SetColorTexture then sw:SetColorTexture(r, g, b, 1) else sw:SetTexture(r, g, b, 1) end
+		local hl = cb:CreateTexture(nil, "HIGHLIGHT")
+		hl:SetAllPoints()
+		if hl.SetColorTexture then hl:SetColorTexture(1, 1, 1, 0.35) else hl:SetTexture(1, 1, 1, 0.35) end
+		cb:SetScript("OnClick", function()
+			if self.editBox then
+				self.editBox:Insert("|cff" .. hex .. "|r")
+				local eb3 = self.editBox
+				if eb3.GetCursorPosition and eb3.SetCursorPosition then
+					local p = eb3:GetCursorPosition()
+					if p and p >= 2 then eb3:SetCursorPosition(p - 2) end
+				end
+				self.editBox:SetFocus()
+			end
+		end)
+		cb:SetScript("OnEnter", function(s)
+			GameTooltip:SetOwner(s, "ANCHOR_TOP")
+			GameTooltip:SetText("|cff" .. hex .. L["Text einfärben"] .. "|r")
+			GameTooltip:Show()
+		end)
+		cb:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	end
+
 	-- ---- action buttons ----
 	local bSave = Button(f, L["Speichern"], 90)
 	bSave:SetPoint("TOPLEFT", eb, "BOTTOMLEFT", -6, -10)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Fix: raw colour codes (`|cffRRGGBB...|r`) are now rendered as colour in the
+  note display instead of being shown literally (old clients returned editbox
+  text with doubled pipes).
+- New: a colour quick-insert bar in the editor — click a swatch to wrap a
+  `|cff..|r` colour around the caret and start typing inside it.
+
 ## 1.0.0
 
 Initial release.

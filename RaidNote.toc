@@ -6,7 +6,7 @@
 ## Notes-esES: Nota de banda compartida con sincronizacion en vivo, marcas, iconos de hechizo y cuentas atras {time}. /rn
 ## Notes-ruRU: Общая текстовая заметка рейда с синхронизацией, метками, иконками заклинаний и таймерами {time}. /rn
 ## Author: Gilde
-## Version: 1.0.0
+## Version: 1.0.1
 ## X-Category: Raid
 ## X-License: MIT
 ## X-Curse-Project-ID: 1874440

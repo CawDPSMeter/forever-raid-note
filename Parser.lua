@@ -244,6 +244,9 @@ end
 -- ---------------------------------------------------------------------------
 function Parser:Prepare(text)
 	if not text or text == "" then return "" end
+	-- old clients hand back editbox text with doubled pipes ("||cff"); collapse
+	-- to single pipes so raw colour codes render as colour, not literal text.
+	text = (text:gsub("||", "|"))
 	self:BuildViewer()
 	text = self:applyBlockFilters(text)
 	if ns.db and ns.db.display.classColors then
